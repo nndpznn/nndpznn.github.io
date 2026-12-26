@@ -15,17 +15,20 @@ import { Route, Routes } from "react-router-dom";
 
 export default function App() {
   return (
-    <div className="container pt-20 m-auto">
+    // Fill the screen (minus the body's 15px margins) so the footer sits at the bottom
+    <div className="container m-auto flex min-h-[calc(100dvh-30px)] flex-col">
       <ScrollToTop />
       <NavBar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<CompSci />} />
-        <Route path="/skills" element={<Skills />} />
-        <Route path="/photovideo" element={<PhotoVideo />} />
-        <Route path="/aboutme" element={<AboutMe />} />
-        <Route path="/resume" element={<Resume />} />
-      </Routes>
+      <main className="flex flex-1 flex-col pt-6">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<CompSci />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/photovideo" element={<PhotoVideo />} />
+          <Route path="/aboutme" element={<AboutMe />} />
+          <Route path="/resume" element={<Resume />} />
+        </Routes>
+      </main>
       <ContactFooter />
     </div>
   );

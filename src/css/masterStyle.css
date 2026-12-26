@@ -12,10 +12,18 @@
 }
 
 @font-face {
-    font-family: 'BespokeSerif';
-    src: url('/fonts/bespoke/BespokeSerif-Medium.woff2') format('woff2');
+    font-family: 'AlteHaasGrotesk';
+    src: url('/fonts/altehaasgrotesk/AlteHaasGroteskRegular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'AlteHaasGrotesk';
+    src: url('/fonts/altehaasgrotesk/AlteHaasGroteskBold.ttf') format('truetype');
     font-weight: 700;
-    font-style: medium;
+    font-style: normal;
     font-display: swap;
 }
 
@@ -33,26 +41,33 @@
     }
 }
 
-@keyframes home-scroll-nudge {
-    0%, 100% {
-        transform: translateY(0);
-        opacity: 0.65;
-    }
-    50% {
-        transform: translateY(6px);
-        opacity: 1;
-    }
-}
-
 * {
     font-family: 'Inter', sans-serif !important;
     --site-color: #000000;
     --accent-color: #525252;
 }
 
+/* Children are listed too, otherwise the `*` rule above puts them back in Inter. */
+h1, h1 *,
+h2, h2 *,
+h3, h3 *,
+.site-name, .site-name * {
+    font-family: 'AlteHaasGrotesk', 'Inter', sans-serif !important;
+}
+
+/* Starts a beat late so the header copy is mostly gone first */
+.home-name {
+    animation: home-name-in 500ms ease 200ms both;
+}
+
+@keyframes home-name-in {
+    from {
+        opacity: 0;
+    }
+}
+
 h1 {
     font-size: 4rem;
-    font-family: 'BespokeSerif', 'Inter', sans-serif !important;
     font-weight: 700;
 }
 
@@ -71,7 +86,6 @@ body {
     background-color: var(--site-color);
     margin-left: 8%;
     margin-right: 8%;
-    height: 100vh;
     color: white
 }
 
@@ -91,27 +105,33 @@ hr {
     width: 50vw;
 }
 
-.short-text {
-    display: none;
+/* Keep the page still behind an open project dialog */
+html:has(dialog[open]) {
+    overflow: hidden;
 }
-/* By default, show the long version */
-.long-text {
-    display: inline; 
+
+.project-dialog h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .project-dialog[open] {
+        animation: project-dialog-in 180ms ease-out;
+    }
+}
+
+@keyframes project-dialog-in {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
 }
 
 @media (max-width: 640px) { 
 
     .resume {
         width: 90vw;
-    }
-
-    /* Hide the long version */
-    .long-text {
-        display: none;
-    }
-    /* Show the short version */
-    .short-text {
-        display: inline;
     }
 
     .aboutmepfp {
