@@ -1,55 +1,46 @@
 import "../css/masterStyle.css";
 
-import NolnButton from "../UIComponents/nolnButton";
-
-import nolanportrait from "../assets/nolannguyenportrait.JPG";
+import nolanportrait from "../assets/nolanmovingin.jpg";
 import nolanpdf from "../assets/NolanNguyenResume_1025.jpg";
 
 export default function AboutMe() {
   return (
-<div id="top-of-page" className="">
-  <h1 className="font-bold">About Nolan</h1>
+    // Same two-column shape as the home page: words on the left, photo on the right
+    <section className="flex flex-1 flex-col justify-center gap-8 md:flex-row md:items-center md:gap-16">
+      <div className="max-w-2xl">
+        <h1 className="font-bold">About Nolan</h1>
 
-  <div className="flex justify-center mx-auto px-4"> 
-    
-    <img
-      src={nolanportrait}
-      className="aboutmepfp rounded-3xl m-4 w-1/3 mt-5 mr-6 mb-3 object-cover" 
-      alt="nolan hiking in the bay area"
-    />
+        <div className="mt-4 flex flex-col gap-4 text-neutral-300">
+          <p className="text-base leading-relaxed">
+            Hey there! My name is Nolan Nguyen. I'm currently a software development engineer at AWS in Santa Clara. I recently graduated summa cum laude from Loyola Marymount University in Los Angeles with a B.S. in computer science and a minor in business. Agents have transformed the way I do things and I'm trying to find a balance between letting them manage themselves while still thinking and being the human-in-the-loop.
+          </p>
+          <p className="text-base leading-relaxed">
+            Picking a lane and sticking to it has never really been my thing! A lot of what I do both in and outside of work is visual and creative; I love anything to do with cameras, so I shoot photos often and run a YouTube channel(that I am currently in the process of reworking...). I love graphic design, and being around cars, I'm just getting back into judo, and also want to start recording music.
+          </p>
+          <p className="text-base leading-relaxed">
+            Recently, I've been in the mood to start something new... I think we could all stand to learn something from each other, and I think we all have something to teach as well. <strong>Penchant</strong> is a digital marketplace for exchanging skills and knowledge of all kinds, hosted in casual, physical, synchronous format. Trying to make third spaces make a comeback! It's rough for now, but that's what it'll boil down to.
+          </p>
+          <p className="text-base leading-relaxed">
+            If you think we're aligned on that, don't hesitate to shoot me a message: I'm always happy to chat about opportunities to work together. Don't be a stranger!
+          </p>
+        </div>
 
-    <div>
-      <p className="mt-5 text-2xl">
-        Hey there! My name is Nolan Nguyen. I'm currently a senior Computer Science major and Business Administration minor at Loyola Marymount University in Los Angeles. I hail from a tiny tucked-away town in the Bay Area named Alameda.
-        <br></br>
-        <br></br>
+        <a
+          href={nolanpdf}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-5 inline-block underline underline-offset-4 hover:text-[#4f63f4]"
+        >
+          Read my resume &#8599;
+        </a>
+      </div>
 
-        I grew up with a camera in my hands and learned to express myself through photo and video. Both are extremely personal creative processes that I could never get sick of. I came across computer science through that same desire to create, and so far have found no limits to speak of :)
-        <br></br>
-        <br></br>
-
-        I've built frontend with React, Svelte and SwiftUI, neural networks with PyTorch, a baby graphics engine with ThreeJS, even a Discord bot that sends me basketball stats.
-        
-        Keep an eye on my Github for more!
-        <br></br>
-        <br></br>
-        Please reach out with any opportunities to share, or if you'd like to chat more about my experiences and the things I can offer. I hope to hear from you soon!
-      </p>
-
-      <NolnButton
-      className="flex m-auto mt-4"
-      to={nolanpdf}
-      target="_blank"
-      rel="noreferrer"
-      buttonTitle="Read my Resume Here"
-    ></NolnButton>
-    </div>
-  </div>
-
-  <br></br>
-
-
-
-</div>
+      {/* On phones the photo goes above the text */}
+      <img
+        src={nolanportrait}
+        alt="Nolan on his couch, surrounded by moving boxes"
+        className="order-first max-h-[40dvh] shrink-0 self-center rounded-2xl md:order-none md:max-h-[min(68dvh,36rem)] md:max-w-[36%]"
+      />
+    </section>
   );
 }

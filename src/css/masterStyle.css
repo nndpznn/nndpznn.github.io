@@ -133,10 +133,6 @@ html:has(dialog[open]) {
     .resume {
         width: 90vw;
     }
-
-    .aboutmepfp {
-        display:none
-    }
 }
 /* Colors I like:
     - lightblue

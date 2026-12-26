@@ -23,7 +23,7 @@ export default function ContactFooter() {
         </ul>
       </nav>
 
-      <p>v4.5 powered by React, Vite, and HeroUI.</p>
+      <p>v5 powered by React, Vite, and HeroUI.</p>
       <p>Questions? Comments? Job offers? Email me at nolandelapaznguyen@gmail.com</p>
     </footer>
   );
