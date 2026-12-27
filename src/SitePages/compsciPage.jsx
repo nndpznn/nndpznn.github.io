@@ -1,5 +1,7 @@
+import { useState } from "react";
 import "../css/masterStyle.css";
 
+import FilterBar from "../UIComponents/filterBar";
 import ProjectCard from "../UIComponents/projectCard";
 
 import vidocDemo1 from "../assets/demoImages/vidocDemo1.png"
@@ -14,10 +16,21 @@ import ascotDemo from "../assets/demoImages/ascotDemo.png"
 import nolanCrouching from "../assets/nolancrouching.JPG"
 import awsOmni from "../assets/demoImages/awsOmni.jpg"
 
+const FILTERS = [
+  { id: "all", label: "All", matches: () => true },
+  { id: "career", label: "Career", matches: (p) => p.category === "career" },
+  { id: "project", label: "Project", matches: (p) => p.category === "project" },
+  { id: "now", label: "Now", matches: (p) => ["current", "ongoing"].includes(p.status) },
+  { id: "past", label: "Past", matches: (p) => ["past", "hiatus", "shipped"].includes(p.status) },
+];
+
 export default function CompSci() {
+const [filter, setFilter] = useState("all");
+
 const projects = [
   {
     id: 'sde',
+    category: "career",
     title: "SDE I at AWS CloudWatch",
     year: 2026,
     status: "current",
@@ -27,6 +40,7 @@ const projects = [
   },
   {
     id: 'aws',
+    category: "career",
     title: "Summer 2025: Amazon Web Services",
     year: 2025,
     status: "past",
@@ -37,6 +51,7 @@ const projects = [
   },
   {
     id: 'ascot',
+    category: "project",
     title: "Ascot Micro-Forest Connect",
     year: 2025,
     status: "shipped",
@@ -47,6 +62,7 @@ const projects = [
   },
   {
     id: 'blip',
+    category: "project",
     title: "blip: find your next car meet",
     year: 2025,
     status: "ongoing",
@@ -57,6 +73,7 @@ const projects = [
   },
   {
     id: 'vidoc',
+    category: "project",
     title: "viDoc: Video Planning and Brainstorming",
     year: 2024,
     status: "hiatus",
@@ -67,6 +84,7 @@ const projects = [
   },
   {
     id: 'spacenews',
+    category: "project",
     title: "SpaceNews: Your Starside Informant",
     year: 2024,
     status: "shipped",
@@ -77,6 +95,7 @@ const projects = [
   },
   {
     id: 'ftm',
+    category: "project",
     title: "FreeThrowMerchant",
     year: 2024,
     status: "shipped",
@@ -95,15 +114,17 @@ const projects = [
   },
 ];
 
+  const visible = projects.filter(FILTERS.find((f) => f.id === filter).matches);
+
   return (
     <div>
       <h1 className="font-bold">Experience & Projects</h1>
 
-      <p className="text-xl mt-1 mb-5 text-neutral-400">Click a card to see the details.</p>
+      <FilterBar label="Filter experience and projects" filters={FILTERS} value={filter} onChange={setFilter} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         
-        {projects.map((project) => (
+        {visible.map((project) => (
           <ProjectCard 
             key={project.id}
             project={project} // Pass the entire project object as a prop

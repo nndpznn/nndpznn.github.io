@@ -35,6 +35,19 @@
     font-display: swap;
 }
 
+/* Reserve room for the scrollbar, so the header doesn't move between short and long pages */
+html {
+    scrollbar-gutter: stable;
+    /* Keeps keyboard focus from landing underneath the sticky header */
+    scroll-padding-top: 6rem;
+}
+
+@media (min-width: 1024px) {
+    html {
+        scroll-padding-top: 4rem;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
@@ -82,10 +95,8 @@ h2 {
 
 
 body {
-    margin: 15px;
+    margin: 0 8% 15px;
     background-color: var(--site-color);
-    margin-left: 8%;
-    margin-right: 8%;
     color: white
 }
 

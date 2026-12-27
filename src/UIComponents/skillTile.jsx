@@ -16,10 +16,11 @@ export default function SkillTile({ item, open, onOpen, onClose }) {
         const { offsetWidth: width, offsetHeight: height } = bubbleRef.current;
         const left = tile.left + tile.width / 2 - width / 2;
         const maxLeft = document.documentElement.clientWidth - width - GAP;
+        const headerBottom = document.querySelector(".site-header").getBoundingClientRect().bottom;
 
         setPlace({
             nudge: Math.min(Math.max(left, GAP), maxLeft) - left,
-            above: tile.bottom + GAP + height > window.innerHeight && tile.top - GAP - height > 0,
+            above: tile.bottom + GAP + height > window.innerHeight && tile.top - GAP - height > headerBottom,
         });
     }, [open]);
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "../css/masterStyle.css";
 
+import FilterBar from "../UIComponents/filterBar";
 import SkillTile from "../UIComponents/skillTile";
 
 import pythonlogo from "../assets/languageImages/pythonlogo.png";
@@ -139,21 +140,7 @@ export default function Skills() {
         <div>
             <h1 className="font-bold">Skills</h1>
 
-            <div role="group" aria-label="Filter skills" className="mt-3 mb-6 flex flex-wrap gap-x-6 gap-y-2">
-                {FILTERS.map(({ id, label }) => (
-                    <button
-                        key={id}
-                        type="button"
-                        aria-pressed={filter === id}
-                        className={`cursor-pointer border-b-2 pb-1 text-base ${
-                            filter === id ? "border-[#102bef] text-white" : "border-transparent text-neutral-400 hover:text-white"
-                        }`}
-                        onClick={() => setFilter(id)}
-                    >
-                        {label}
-                    </button>
-                ))}
-            </div>
+            <FilterBar label="Filter skills" filters={FILTERS} value={filter} onChange={setFilter} />
 
             <ul className="grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-7">
                 {visible.map((item) => (

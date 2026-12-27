@@ -39,7 +39,7 @@ export default function AboutMe() {
       <img
         src={nolanportrait}
         alt="Nolan on his couch, surrounded by moving boxes"
-        className="order-first max-h-[40dvh] shrink-0 self-center rounded-2xl md:order-none md:max-h-[min(68dvh,36rem)] md:max-w-[36%]"
+        className="order-first max-h-[40svh] shrink-0 self-center rounded-2xl md:order-none md:max-h-[min(68svh,36rem)] md:max-w-[36%]"
       />
     </section>
   );

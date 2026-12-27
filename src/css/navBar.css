@@ -1,10 +1,14 @@
 /* Top header */
 /* Small screens: name on its own row above the links */
 .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30; /* above cards and skill bubbles */
+    background-color: var(--site-color);
     display: grid;
     justify-items: center;
     row-gap: 0.25rem;
-    padding-bottom: 0.5rem;
+    padding: 15px 0 0.5rem;
     border-bottom: 1px solid #262626;
 }
 
@@ -94,10 +98,10 @@
 @media (max-width: 768px) {
 
     p {
-        font-size: 2vh;
+        font-size: 1rem;
     }
 
     h1 {
-        font-size: 3.5vh;
+        font-size: 1.75rem;
     }
 }

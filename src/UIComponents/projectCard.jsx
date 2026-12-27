@@ -52,7 +52,7 @@ export default function ProjectCard({ project }) {
                 ref={dialogRef}
                 aria-labelledby={titleId}
                 onClick={closeOnBackdrop}
-                className="project-dialog m-auto max-h-[85dvh] w-[min(92vw,44rem)] max-w-none overflow-y-auto rounded-2xl border border-neutral-700 bg-neutral-950 p-0 text-white backdrop:bg-black/80"
+                className="project-dialog m-auto max-h-[85svh] w-[min(92vw,44rem)] max-w-none overflow-y-auto rounded-2xl border border-neutral-700 bg-neutral-950 p-0 text-white backdrop:bg-black/80"
             >
                 <div className="p-5 sm:p-6">
                     <div className="flex items-start justify-between gap-4">
@@ -74,7 +74,7 @@ export default function ProjectCard({ project }) {
                     </div>
 
                     <img
-                        className="mx-auto mt-4 max-h-[38dvh] max-w-full rounded-lg object-contain"
+                        className="mx-auto mt-4 max-h-[38svh] max-w-full rounded-lg object-contain"
                         src={image}
                         alt={`${title} screenshot`}
                     />

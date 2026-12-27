@@ -15,8 +15,8 @@ import { Route, Routes } from "react-router-dom";
 
 export default function App() {
   return (
-    // Fill the screen (minus the body's 15px margins) so the footer sits at the bottom
-    <div className="container m-auto flex min-h-[calc(100dvh-30px)] flex-col">
+    // Fill the screen (minus the body's 15px bottom margin) so the footer sits at the bottom
+    <div className="container m-auto flex min-h-[calc(100svh-15px)] flex-col">
       <ScrollToTop />
       <NavBar />
       <main className="flex flex-1 flex-col pt-6">

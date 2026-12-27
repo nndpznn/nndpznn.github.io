@@ -22,7 +22,7 @@ export default function Home() {
       <img
         src={gradPhoto}
         alt="Nolan waving at his graduation"
-        className="max-h-[40dvh] shrink-0 self-center rounded-2xl md:max-h-[68dvh] md:max-w-[45%]"
+        className="max-h-[40svh] shrink-0 self-center rounded-2xl md:max-h-[68svh] md:max-w-[45%]"
       />
     </section>
   );
